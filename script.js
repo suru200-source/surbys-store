@@ -29,7 +29,7 @@ function renderProducts() {
   grid.innerHTML = filtered.map(product => `
     <article class="product-card" data-id="${product.id}">
       <div class="product-image-wrap" data-open="${product.id}" tabindex="0" role="button" aria-label="View ${product.name}">
-        <img class="product-image" src="assets/${product.image}" alt="${product.alt}" loading="lazy">
+        <img class="product-image${product.imageMode === 'contain' ? ' product-image--contain' : ''}" src="assets/${product.image}" alt="${product.alt}" loading="lazy">
         <span class="product-tag">${product.label}</span>
         <button class="heart-button" aria-label="Save ${product.name}" aria-pressed="false">♡</button>
       </div>
@@ -55,8 +55,10 @@ function productById(id) { return products.find(product => product.id === id); }
 function openQuickView(id) {
   const product = productById(id);
   if (!product) return;
-  document.getElementById('modalImage').src = `assets/${product.image}`;
-  document.getElementById('modalImage').alt = product.alt;
+  const modalImage = document.getElementById('modalImage');
+  modalImage.src = `assets/${product.image}`;
+  modalImage.alt = product.alt;
+  modalImage.classList.toggle('product-image--contain', product.imageMode === 'contain');
   document.getElementById('modalCategory').textContent = product.label;
   document.getElementById('modalTitle').textContent = product.name;
   document.getElementById('modalDescription').textContent = `${product.note}. A lovely little finishing touch for the moments, big and small, that make up your day.`;
@@ -73,7 +75,7 @@ function renderBag() {
   document.getElementById('bagSubtotal').textContent = `₹${subtotal}`;
   bagItems.innerHTML = bag.map((id, index) => {
     const product = productById(id);
-    return `<div class="bag-item"><img src="assets/${product.image}" alt=""><div><strong>${product.name}</strong><small>${product.note}</small><small class="bag-price">₹${product.price}</small></div><button data-remove="${index}" aria-label="Remove ${product.name}">×</button></div>`;
+    return `<div class="bag-item"><img class="${product.imageMode === 'contain' ? 'product-image--contain' : ''}" src="assets/${product.image}" alt=""><div><strong>${product.name}</strong><small>${product.note}</small><small class="bag-price">₹${product.price}</small></div><button data-remove="${index}" aria-label="Remove ${product.name}">×</button></div>`;
   }).join('');
 }
 
