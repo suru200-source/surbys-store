@@ -34,7 +34,13 @@
       ['charm-3','Cherry Blossom Pendant Set','charm-3.jpg','Pink blossom pendant necklace with matching colourful earrings on a Roslynd card','A fresh bloom with a playful twist',299],
       ['charm-4','Golden Wreath Pendant Set','charm-4.jpg','Round wreath pendant necklace with matching floral earrings on a Roslynd card','A little keepsake for your collection',299],
       ['charm-5','Moonlit Shell Pendant Set','charm-5.jpg','Crescent shell pendant necklace with matching gold tone earrings on a Roslynd card','A hint of moonlight and shine',299],
-      ['charm-6','Cherry Pendant Gift Set','charm-6.jpg','Cherry pendant necklace with matching red and gold tone earrings on a Roslynd card','A sweet pop of cherry red',299]
+      ['charm-6','Cherry Pendant Gift Set','charm-6.jpg','Cherry pendant necklace with matching red and gold tone earrings on a Roslynd card','A sweet pop of cherry red',299],
+      ['roslynd-1','Pink Butterfly & Bloom Stud Pack','roslynd-1.jpg','Pearl, bow, flower and pink butterfly earrings on a Roslynd card','A little garden of pink and gold',249],
+      ['roslynd-2','Pink Heart & Fan Earring Pack','roslynd-2.jpg','Pink heart studs and fan shaped drop earrings on a Roslynd card','A lovely hint of rosy sparkle',249],
+      ['roslynd-3','Golden Blossom Mix Earring Pack','roslynd-3.jpg','Gold flower, black flower and butterfly earrings on a Roslynd card','A bright mix of playful details',249],
+      ['roslynd-4','Pink Butterfly Stud Collection','roslynd-4.jpg','Pink butterfly earrings with floral and gold tone studs on a Roslynd card','A sweet pop of pink',249],
+      ['roslynd-5','Star & Garden Drop Earring Pack','roslynd-5.jpg','Star and pink heart studs with green drop earrings on a Roslynd card','A little colour with golden shine',249],
+      ['roslynd-6','Gold & Midnight Heart Earring Pack','roslynd-6.jpg','Gold heart studs and black heart drop earrings on a Roslynd card','A little shine after dark',249]
     ].map(([id,name,image,alt,note,price]) => ({id,name,category:'earrings',label:'EARRINGS',image:`earring-products/${image}`,alt,note,price,imageMode:'contain'}))
   ];
   root.SURBY_PRODUCTS = products;
